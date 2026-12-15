@@ -13,22 +13,29 @@ namespace JobTracker.Backend.Services
             _jobApplicationRepository = jobApplicationRepository;
         }
 
-        private void ValidateFeedback(CreateJobApplicationDto createJobApplicationDto)
+        private void ValidateJobApplication(CreateJobApplicationDto createJobApplicationDto)
         {
-            if (createJobApplicationDto.HasFeedback && string.IsNullOrWhiteSpace(createJobApplicationDto.FeedbackDescription))
+            if (createJobApplicationDto.HasFeedback &&
+                string.IsNullOrWhiteSpace(createJobApplicationDto.FeedbackDescription))
             {
-                throw new Exception("Feedback is required!");
+                throw new ArgumentException("Feedback is required!");
             }
 
             if (!createJobApplicationDto.HasFeedback)
             {
                 createJobApplicationDto.FeedbackDescription = string.Empty;
             }
+
+            if (createJobApplicationDto.ApplicationDate == default ||
+                createJobApplicationDto.ApplicationDate.Date > DateTime.Today)
+            {
+                throw new ArgumentException("Application date cannot be empty or in the future.");
+            }
         }
 
         public async Task<JobApplicationResponseDto> CreateJobApplication(int userId, CreateJobApplicationDto createJobApplicationDto)
         {
-            ValidateFeedback(createJobApplicationDto);
+            ValidateJobApplication(createJobApplicationDto);
 
             var jobApplication = new JobApplication
             {
@@ -69,7 +76,7 @@ namespace JobTracker.Backend.Services
 
         public async Task<JobApplicationResponseDto?> UpdateJobApplication(int id, int userId, CreateJobApplicationDto createJobApplicationDto)
         {
-            ValidateFeedback(createJobApplicationDto);
+            ValidateJobApplication(createJobApplicationDto);
 
             var jobApplication = await _jobApplicationRepository.GetById(id, userId);
 
