@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿
+using System.Security.Claims;
 using JobTracker.Backend.DTOs;
 using JobTracker.Backend.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -22,10 +23,10 @@ namespace JobTracker.Backend.Controllers
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (string.IsNullOrEmpty(userIdClaim))
-                throw new UnauthorizedAccessException("Usuário não autenticado.");
+            if (!int.TryParse(userIdClaim, out var userId))
+                throw new UnauthorizedAccessException("Identificação do usuário inválida.");
 
-            return int.Parse(userIdClaim);
+            return userId;
         }
 
         [HttpGet]
@@ -43,7 +44,11 @@ namespace JobTracker.Backend.Controllers
             var userId = GetLoggedUserId();
             var result = await _jobApplicationService.CreateJobApplication(userId, createJobApplicationDto);
 
-            return Ok(result);
+            return CreatedAtAction(
+                nameof(GetJobApplicationById),
+                new { id = result.Id },
+                result
+            );
         }
 
         [HttpGet("details/{id}")]

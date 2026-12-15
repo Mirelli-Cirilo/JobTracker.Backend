@@ -57,11 +57,11 @@ namespace JobTracker.Backend.Services
 
         public async Task<JobApplicationResponseDto?> GetJobApplicationById(int id, int userId)
         {
-            var jobApplication = await _jobApplicationRepository.GetById(id);
+            var jobApplication = await _jobApplicationRepository.GetById(id, userId);
 
-            if (jobApplication == null || jobApplication.UserId != userId)
+            if (jobApplication == null)
             {
-                throw new Exception("Application not found.");
+                throw new KeyNotFoundException("Application not found.");
             }
 
             return MapToResponse(jobApplication);
@@ -71,11 +71,11 @@ namespace JobTracker.Backend.Services
         {
             ValidateFeedback(createJobApplicationDto);
 
-            var jobApplication = await _jobApplicationRepository.GetById(id);
+            var jobApplication = await _jobApplicationRepository.GetById(id, userId);
 
-            if (jobApplication == null || jobApplication.UserId != userId)
+            if (jobApplication == null)
             {
-                throw new Exception("Application not found.");
+                throw new KeyNotFoundException("Application not found.");
             }
 
             jobApplication.Enterprise = createJobApplicationDto.Enterprise;
@@ -94,14 +94,12 @@ namespace JobTracker.Backend.Services
 
         public async Task DeleteJobApplication(int id, int userId)
         {
-            var jobApplication = await _jobApplicationRepository.GetById(id);
+            var deleted = await _jobApplicationRepository.Delete(id, userId);
 
-            if (jobApplication == null || jobApplication.UserId != userId)
+            if (!deleted)
             {
-                throw new Exception("Application not found.");
+                throw new KeyNotFoundException("Application not found.");
             }
-
-            await _jobApplicationRepository.Delete(id);
         }
 
         private JobApplicationResponseDto MapToResponse(JobApplication application)
