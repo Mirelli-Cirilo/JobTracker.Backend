@@ -38,7 +38,6 @@ namespace JobTracker.Backend.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FeedbackDescription")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("HasFeedback")
@@ -78,7 +77,7 @@ namespace JobTracker.Backend.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -89,6 +88,9 @@ namespace JobTracker.Backend.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Users");
                 });

@@ -1,4 +1,5 @@
-﻿using JobTracker.Backend.Models;
+﻿
+using JobTracker.Backend.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace JobTracker.Backend.Data
@@ -10,5 +11,14 @@ namespace JobTracker.Backend.Data
 
         public DbSet<User> Users { get; set; }
         public DbSet<JobApplication> JobApplications { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+        }
     }
 }
