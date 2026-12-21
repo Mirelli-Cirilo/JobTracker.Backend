@@ -19,6 +19,10 @@ namespace JobTracker.Backend.Data
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
+
+            modelBuilder.Entity<JobApplication>()
+            .Property(j => j.ApplicationDate)
+            .HasColumnType("date");
         }
     }
 }

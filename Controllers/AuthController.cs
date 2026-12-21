@@ -8,7 +8,7 @@ using JobTracker.Backend.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 namespace JobTracker.Backend.Controllers
 {
@@ -60,8 +60,8 @@ namespace JobTracker.Backend.Controllers
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateException ex)
-                when (ex.InnerException is SqlException sqlException
-                && (sqlException.Number == 2601 || sqlException.Number == 2627))
+                when (ex.InnerException is PostgresException postgresException
+                   && postgresException.SqlState == PostgresErrorCodes.UniqueViolation)
             {
                 return Conflict("Já existe um usuário com esse e-mail.");
             }

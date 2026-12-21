@@ -12,7 +12,7 @@ namespace JobTracker.Backend.DTOs
         public ApplicationStatus Status { get; set; }
         public bool Network { get; set; }
         public bool HasFeedback { get; set; }
-        public string FeedbackDescription { get; set; } = string.Empty;
+        public string? FeedbackDescription { get; set; }
         public DateTime ApplicationDate { get; set; }
     }
 }

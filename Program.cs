@@ -14,19 +14,23 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(
+    builder.Configuration.GetConnectionString("DefaultConnection")));
+
+var frontendUrl = builder.Configuration["FrontendUrl"];
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngular",
-        policy =>
+    options.AddPolicy("AllowAngular", policy =>
+    {
+        if (!string.IsNullOrEmpty(frontendUrl))
         {
             policy
-                .AllowAnyOrigin()
+                .WithOrigins(frontendUrl)
                 .AllowAnyHeader()
                 .AllowAnyMethod();
-        });
+        }
+    });
 });
 
 builder.Services.AddScoped<IJobApplicationRepository, JobApplicationRepository>();
