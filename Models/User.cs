@@ -11,5 +11,7 @@
         public string PasswordHash { get; set; } = string.Empty;
 
         public ICollection<JobApplication> Applications { get; set; } = new List<JobApplication>();
+
+        public ProfessionalProfile? ProfessionalProfile { get; set; }
     }
 }

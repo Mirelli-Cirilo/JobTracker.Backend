@@ -35,6 +35,26 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddScoped<IJobApplicationRepository, JobApplicationRepository>();
 builder.Services.AddScoped<IJobApplicationService, JobApplicationService>();
+builder.Services.AddScoped<IProfessionalProfileRepository, ProfessionalProfileRepository>();
+builder.Services.AddScoped<IProfessionalProfileService, ProfessionalProfileService>();
+
+var geminiApiKey = builder.Configuration["Gemini:ApiKey"];
+
+if (string.IsNullOrWhiteSpace(geminiApiKey))
+{
+    throw new InvalidOperationException(
+        "Gemini API key not configured.");
+}
+
+builder.Services.AddHttpClient<IAiService, AiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        "https://generativelanguage.googleapis.com/");
+
+    client.DefaultRequestHeaders.Add(
+        "x-goog-api-key",
+        geminiApiKey);
+});
 
 var jwtKey = builder.Configuration["Jwt:Key"]
              ?? throw new Exception("JWT Key não configurada.");

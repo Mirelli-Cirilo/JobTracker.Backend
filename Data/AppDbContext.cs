@@ -11,6 +11,7 @@ namespace JobTracker.Backend.Data
 
         public DbSet<User> Users { get; set; }
         public DbSet<JobApplication> JobApplications { get; set; }
+        public DbSet<ProfessionalProfile> ProfessionalProfiles { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -23,6 +24,11 @@ namespace JobTracker.Backend.Data
             modelBuilder.Entity<JobApplication>()
             .Property(j => j.ApplicationDate)
             .HasColumnType("date");
+
+            modelBuilder.Entity<User>()
+            .HasOne(u => u.ProfessionalProfile)
+            .WithOne(p => p.User)
+            .HasForeignKey<ProfessionalProfile>(p => p.UserId);
         }
     }
 }

@@ -67,6 +67,44 @@ namespace JobTracker.Backend.Migrations
                     b.ToTable("JobApplications");
                 });
 
+            modelBuilder.Entity("JobTracker.Backend.Models.ProfessionalProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdditionalInformation")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DesiredRole")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Education")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Experience")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Skills")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("ProfessionalProfiles");
+                });
+
             modelBuilder.Entity("JobTracker.Backend.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -106,9 +144,22 @@ namespace JobTracker.Backend.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("JobTracker.Backend.Models.ProfessionalProfile", b =>
+                {
+                    b.HasOne("JobTracker.Backend.Models.User", "User")
+                        .WithOne("ProfessionalProfile")
+                        .HasForeignKey("JobTracker.Backend.Models.ProfessionalProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("JobTracker.Backend.Models.User", b =>
                 {
                     b.Navigation("Applications");
+
+                    b.Navigation("ProfessionalProfile");
                 });
 #pragma warning restore 612, 618
         }
