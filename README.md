@@ -138,3 +138,17 @@ https://jobtracker-backend-rrw0.onrender.com
 O JobTracker foi desenvolvido como projeto de portfólio para aplicar conhecimentos em desenvolvimento backend com C# e .NET, incluindo construção de APIs REST, autenticação, persistência de dados, organização em camadas e integração com inteligência artificial.
 
 O projeto também busca explorar a aplicação de IA em um cenário real, utilizando informações profissionais do usuário para gerar análises relevantes durante a busca por oportunidades de emprego.
+
+## Screenshots
+
+### Landing Page
+![Landing Page](Docs/Images/landingPage.png)
+
+### Dashboard
+![Dashboard](Docs/Images/dashboard.png)
+
+### Análise de compatibilidade com IA
+![Análise com IA](Docs/Images/compatibilidade.png)
+
+### Resumo de compatibilidade com IA
+![Análise com IA](Docs/Images/resumoIA.png)
